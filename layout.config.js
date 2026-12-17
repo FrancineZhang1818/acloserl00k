@@ -24,9 +24,9 @@ window.ACL_LAYOUT = {
   },
   "landing": {
     "logoColor": "#FFFAFA",
-    "logoX": 76.2,
-    "logoY": 159.1,
-    "logoWidth": 1312.3,
+    "logoX": 273,
+    "logoY": 167,
+    "logoWidth": 936,
     "narrowLogoWidth": 0.86
   },
   "description": {

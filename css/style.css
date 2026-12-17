@@ -170,7 +170,16 @@ img, canvas { display: block; }
 .sw-desk, .mp-desk { background: #41E4FE; background: color(display-p3 0.463 0.882 0.980); }
 .map-plan { position: absolute; }
 .mp { position: absolute; border: 1px solid #939392; }
-.mp-desk { border: 0; }
+.mp-desk { border: 0; background: none; }
+.mp-desk svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.mp-desk polygon {
+  fill: #41E4FE;
+  fill: color(display-p3 0.463 0.882 0.980);
+  stroke: #939392;
+  stroke-width: 1px;
+  stroke-linejoin: miter;
+  vector-effect: non-scaling-stroke;
+}
 .mp-thumb { position: absolute; object-fit: cover; }
 .mp-num { position: absolute; font-family: "Zenith", Georgia, serif; font-weight: 500; line-height: 1; white-space: nowrap; }
 .mp-arrows { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }

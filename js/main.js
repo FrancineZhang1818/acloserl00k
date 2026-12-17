@@ -740,7 +740,15 @@
       MAP.tables.forEach((b) => add('mp-table', b));
       const [dx, dy, dw, dh, inset] = MAP.desk;
       const desk = add('mp-desk', [dx, dy, dw, dh]);
-      desk.style.clipPath = `polygon(0 0, 100% 0, 100% 100%, ${(inset / dw) * 100}% 100%)`;
+      // SVG polygon gives all four edges, including the diagonal, the same outline as the other furniture.
+      const deskSVG = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      deskSVG.setAttribute('viewBox', `0 0 ${dw} ${dh}`);
+      deskSVG.setAttribute('preserveAspectRatio', 'none');
+      deskSVG.setAttribute('aria-hidden', 'true');
+      const deskShape = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+      deskShape.setAttribute('points', `0,0 ${dw},0 ${dw},${dh} ${inset},${dh}`);
+      deskSVG.appendChild(deskShape);
+      desk.appendChild(deskSVG);
       order.forEach((id, i) => {
         const r = i < 5 ? 0 : 1, k = i % 5;
         const img = document.createElement('img');
