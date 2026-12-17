@@ -1,0 +1,241 @@
+/* A Closer Look (exhibition) — public site styles. Geometry comes from layout.config.js (applied by js/main.js). */
+
+@font-face {
+  font-family: "PP Neue Montreal";
+  src: url("../fonts/PPNeueMontreal-Regular.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "PP Neue Montreal";
+  src: url("../fonts/PPNeueMontreal-Semibold.woff2") format("woff2");
+  font-weight: 600; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Zenith";
+  src: url("../fonts/ZenithTrial-TextMedium.woff2") format("woff2");
+  font-weight: 500; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Zenith";
+  src: url("../fonts/ZenithTrial-TextMediumItalic.woff2") format("woff2");
+  font-weight: 500; font-style: italic; font-display: swap;
+}
+
+:root {
+  --frame-w: 1476;
+  --bg: #FDFCF8;
+  --text: #231F20;
+  --line-color: #6E6465;
+  --logo-white: #FFFAFA;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-snap-type: y proximity;   /* sections settle at their start when a scroll ends near a boundary */
+  overflow-anchor: none;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); }
+body { overflow-x: clip; }
+p, h1, h2, ol, ul { margin: 0; padding: 0; font-weight: inherit; font-size: inherit; }
+ol, ul { list-style: none; }
+img, canvas { display: block; }
+
+.page { container-type: inline-size; width: 100%; }
+
+.t-sans { font-family: "PP Neue Montreal", "Helvetica Neue", Arial, sans-serif; font-weight: 600; }
+.t-serif { font-family: "Zenith", Georgia, serif; font-weight: 500; }
+.t-sans, .t-serif { font-synthesis: none; font-kerning: normal; }
+
+/* One design pixel (--u) in CSS px. */
+.sec {
+  --u: calc(100cqw / var(--frame-w));
+  position: relative;
+  width: 100%;
+  margin: 0;
+  scroll-snap-align: start;
+}
+.stage { position: relative; }
+
+/* Sections 02–06: one viewport tall; their reference frame is scaled as a whole to fit the viewport's width AND
+   height (never above maxScale) and centred, so a composition never needs scrolling. */
+.sec-screen, .spec-card {
+  height: 100vh;
+  height: 100dvh;
+  container-type: size;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: clip;
+}
+.sec-screen > .stage, .spec-card > .stage {
+  --u: min(calc(var(--fmax, 1) * 1px), 100cqw / var(--fw, 1476), 100cqh / var(--fh, 981));
+  width: calc(var(--u) * var(--fw, 1476));
+  height: calc(var(--u) * var(--fh, 981));
+  flex: none;
+}
+
+/* Logos: the supplied SVG files, never redrawn. The "a CLOSeR LOOK" mark is drawn upright in its file and is
+   turned a quarter clockwise to read as in the reference. White version = the same file used as a mask. */
+.logo { position: absolute; display: block; max-width: none; user-select: none; -webkit-user-drag: none; }
+.logo-white {
+  background: var(--logo-white);
+  -webkit-mask: url("../acloserlook%20Logo.svg") center / 100% 100% no-repeat;
+  mask: url("../acloserlook%20Logo.svg") center / 100% 100% no-repeat;
+}
+.logo-mark { transform: rotate(90deg); transform-origin: center; }
+
+/* ---------- 01 Landing: full-bleed 6-column mosaic, zero gap, logo overlaid ---------- */
+.sec-landing { overflow: clip; }
+.mosaic-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0;
+  width: 100%;
+}
+.mosaic-grid canvas { width: 100%; height: 100%; aspect-ratio: 1 / 1; user-select: none; }
+.landing-logo-wrap { position: absolute; inset: 0; pointer-events: none; margin: 0; }
+
+/* ---------- 02 Description ---------- */
+.sec-description p + p { margin-top: calc(var(--u) * var(--desc-lh)); }
+.desc-info, .desc-explore, .desc-body, .desc-credits, .desc-heading, .desc-logo-wrap { position: absolute; }
+.desc-info, .desc-explore, .desc-body {
+  font-size: calc(var(--u) * var(--desc-size));
+  line-height: calc(var(--u) * var(--desc-lh));
+}
+.desc-info, .desc-explore { text-align: center; white-space: nowrap; transform: translateX(-50%); }
+.desc-body { white-space: nowrap; }
+.credits {
+  font-size: calc(var(--u) * var(--cr-size));
+  line-height: calc(var(--u) * var(--cr-lh));
+}
+.credits p + p { margin-top: calc(var(--u) * var(--cr-gap)); }
+.desc-heading { margin: 0; }
+
+/* ---------- 03 Collection: 5 x 2, original aspect ratios, top-aligned ---------- */
+.coll-item {
+  position: absolute;
+  display: block;
+  padding: 0; margin: 0; border: 0; background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.coll-item img { width: 100%; height: auto; }
+
+/* ---------- 04 Take a Closer Look ---------- */
+.cl-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.cl-lines line { stroke: var(--line-color); vector-effect: non-scaling-stroke; shape-rendering: geometricPrecision; }
+.cl-img { position: absolute; cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
+.cl-img img { width: 100%; height: 100%; -webkit-user-drag: none; user-select: none; }
+
+/* ---------- 05 Specimen details: horizontal, one specimen per screen ---------- */
+.spec-track {
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  outline: none;
+  cursor: grab;
+  -webkit-overflow-scrolling: touch;
+}
+.spec-track::-webkit-scrollbar { display: none; }
+.spec-track.dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+.spec-card { flex: 0 0 100%; width: 100%; scroll-snap-align: center; scroll-snap-stop: always; }
+.spec-frame { position: absolute; }
+.spec-imgbox { position: absolute; display: flex; align-items: flex-end; justify-content: center; }
+.spec-imgbox img { width: 100%; height: auto; -webkit-user-drag: none; user-select: none; }
+.spec-title, .spec-sub, .spec-body { position: absolute; left: 0; right: 0; margin: 0; }
+.spec-title { font-family: "Zenith", Georgia, serif; font-weight: 500; font-style: normal; }
+.spec-sub { font-family: "Zenith", Georgia, serif; font-weight: 500; font-style: italic; }
+.spec-body { font-family: "PP Neue Montreal", "Helvetica Neue", Arial, sans-serif; font-weight: 400; }
+
+/* ---------- 06 Exhibition map ---------- */
+.map-frame { position: absolute; }
+.map-text { position: absolute; }
+.map-heading { position: relative; }
+.map-intro p + p { margin-top: calc(var(--mt) * var(--map-lh)); }
+.map-list li { display: flex; white-space: nowrap; }
+.map-list .n { flex: none; }
+.map-legend { display: flex; white-space: nowrap; }
+.map-legend li { display: flex; align-items: center; }
+.sw { display: block; flex: none; border: 1px solid #939392; }
+/* The reference map artwork is a Display P3 image: these are its exact colours (sRGB fallback first). */
+.sw-window, .mp-window { background: #FFF269; background: color(display-p3 0.992 0.949 0.494); }
+.sw-table, .mp-table { background: #FFE0FB; background: color(display-p3 0.980 0.882 0.980); }
+.sw-cabinet, .mp-cabinet { background: #F6F3E4; background: color(display-p3 0.965 0.953 0.898); }
+.sw-desk, .mp-desk { background: #41E4FE; background: color(display-p3 0.463 0.882 0.980); }
+.map-plan { position: absolute; }
+.mp { position: absolute; border: 1px solid #939392; }
+.mp-desk { border: 0; }
+.mp-thumb { position: absolute; object-fit: cover; }
+.mp-num { position: absolute; font-family: "Zenith", Georgia, serif; font-weight: 500; line-height: 1; white-space: nowrap; }
+.mp-arrows { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.mp-arrows path { fill: none; stroke: #7A7879; stroke-linecap: butt; stroke-linejoin: miter; }
+/* The map (with its text) is centred in the space above a minimal footer: date + location left, logo right. */
+.sec-map { flex-direction: column; align-items: stretch; justify-content: flex-start; }
+.map-body { flex: 1 1 auto; min-height: 0; container-type: size; display: flex; align-items: center; justify-content: center; }
+.map-body > .stage {
+  --u: min(calc(var(--fmax, 1) * 1px), 100cqw / var(--fw, 1476), 100cqh / var(--fh, 981));
+  width: calc(var(--u) * var(--fw, 1476));
+  height: calc(var(--u) * var(--fh, 981));
+  flex: none;
+}
+.map-footer {
+  --fu: min(1px, 100cqw / var(--frame-w));
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 0 calc(var(--fu) * var(--ft-x)) calc(var(--fu) * var(--ft-bottom));
+}
+.map-footer-info { font-size: calc(var(--fu) * var(--ft-size)); line-height: calc(var(--fu) * var(--ft-lh)); white-space: nowrap; }
+.map-footer-logo { position: relative; display: block; flex: none; width: calc(var(--fu) * var(--ft-logo)); aspect-ratio: 270.75 / 133; }
+
+/* ---------- Narrow screens (phones, narrow windows): same identity, re-flowed ---------- */
+.is-narrow .sec-description, .is-narrow .sec-collection, .is-narrow .sec-map {
+  height: auto; display: block; container-type: inline-size; overflow: visible;
+}
+.is-narrow .sec-description > .stage, .is-narrow .sec-collection > .stage, .is-narrow .sec-map .map-body > .stage {
+  width: auto; height: auto;
+  --u: 1px;
+  padding: 64px 24px;
+}
+.is-narrow .sec-description > .stage > *, .is-narrow .sec-map .map-frame, .is-narrow .sec-map .map-text {
+  position: static; transform: none; left: auto; top: auto; width: auto;
+}
+.is-narrow .desc-body, .is-narrow .desc-info, .is-narrow .desc-explore { white-space: normal; }
+.is-narrow br.d { display: none; }
+.is-narrow .sec-description { --desc-size: 18; --desc-lh: 23; --cr-size: 13; --cr-lh: 16.5; --cr-gap: 13; }
+.is-narrow .desc-info { margin-bottom: 23px; }
+.is-narrow .desc-explore { margin-bottom: 56px; }
+.is-narrow .sec-description .desc-heading { position: relative; width: 78%; aspect-ratio: 204.1 / 35.68; margin-bottom: 28px; }
+.is-narrow .desc-body { margin-bottom: 40px; }
+.is-narrow .desc-credits { margin-bottom: 56px; }
+.is-narrow .sec-description .desc-logo-wrap { position: relative; width: 64%; aspect-ratio: 270.75 / 133; margin: 0 auto; }
+
+.is-narrow .sec-collection > .stage {
+  display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; row-gap: 32px; align-items: start;
+}
+.is-narrow .coll-item { position: static; width: auto !important; height: auto !important; }
+
+.is-narrow .sec-map { --mu: 1px; }
+.is-narrow .map-text { margin-bottom: 40px; }
+.is-narrow .map-legend { flex-wrap: wrap; row-gap: 8px; }
+.is-narrow .map-plan { position: relative; left: auto !important; top: auto !important; width: 100% !important; }
+.is-narrow .map-body { display: block; container-type: normal; }
+.is-narrow .map-footer { --fu: 0.85px; padding: 8px 24px 32px; }
+
+.is-narrow .map-intro p + p { margin-top: calc(var(--mt) * var(--map-lh)); }
+
+.is-narrow .spec-track { align-items: flex-start; }
+.is-narrow .spec-card { height: auto; display: block; container-type: inline-size; overflow: visible; }
+.is-narrow .spec-card > .stage { width: auto; height: auto; padding: 64px 24px; }
+.is-narrow .spec-imgbox, .is-narrow .spec-title, .is-narrow .spec-sub, .is-narrow .spec-body { position: static; }
+.is-narrow .spec-imgbox { width: 100%; margin-bottom: 26px; }
+.is-narrow .spec-title { font-size: 26px; line-height: 1.15; margin-bottom: 6px; }
+.is-narrow .spec-sub { font-size: 21.5px; line-height: 1.2; margin-bottom: 12px; }
+.is-narrow .spec-body { font-size: 16px; line-height: 1.32; }

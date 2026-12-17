@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>A Closer Look</title>
+  <meta name="description" content="A Closer Look — an exhibition of natural forms. March 18, 2027, RISD Nature Lab, Providence, RI.">
+  <link rel="preload" href="fonts/PPNeueMontreal-Semibold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/ZenithTrial-TextMedium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css?v=20261217-2">
+</head>
+<body>
+  <main class="page">
+
+    <!-- 01 / Landing -->
+    <section id="landing" class="sec sec-landing" aria-label="A Closer Look">
+      <div id="mosaic-grid" class="mosaic-grid"></div>
+      <h1 class="landing-logo-wrap"><span id="landing-logo" class="logo logo-mark logo-white" role="img" aria-label="A Closer Look"></span></h1>
+    </section>
+
+    <!-- 02 / Description -->
+    <section id="description" class="sec sec-screen sec-description" aria-labelledby="desc-heading">
+      <div class="stage" id="description-stage">
+        <div class="desc-info t-sans">
+          <p>March 18, 2027<br>RISD Nature Lab, Providence, RI<br>acloserl00k.francinezhang.com</p>
+        </div>
+        <div class="desc-explore t-sans">
+          <p>Explore Nature Through<br>Light, Color, Texture, and Form</p>
+        </div>
+        <h2 id="desc-heading" class="desc-heading"><img class="logo logo-desc" src="Description%20Logo.svg" alt="Description"></h2>
+        <div class="desc-body t-sans">
+          <p>A Closer Look invites visitors to discover the<br class="d"> extraordinary beauty of natural forms often<br class="d"> overlooked by the naked eye. Through macro<br class="d"> photography and scientific imaging from<br class="d"> the RISD Nature Lab, the exhibition reveals<br class="d"> surprising relationships between light, color,<br class="d"> composition, and texture.</p>
+          <p>Visitors can explore photographs up close,<br class="d"> then reassemble fragmented images in an<br class="d"> interactive puzzle. Each completed puzzle<br class="d"> reveals a specimen’s identity and the science<br class="d"> behind its appearance, turning visual curiosity<br class="d"> into a deeper understanding of nature.</p>
+        </div>
+        <div class="credits desc-credits t-sans">
+          <p>Designed by Francine Zhang<br>Imagery courtesy of the RISD Nature Lab</p>
+          <p>RISD Typography III<br>Instructor: Brockett Horne<br>Fall 2026</p>
+          <p>Typeset in PP Neue Montreal and Zenith</p>
+        </div>
+        <div class="desc-logo-wrap"><img id="desc-logo" class="logo logo-mark" src="acloserlook%20Logo.svg" alt="A Closer Look"></div>
+      </div>
+    </section>
+
+    <!-- 03 / Collection -->
+    <section id="collection" class="sec sec-screen sec-collection" aria-label="Collection">
+      <div class="stage" id="collection-stage"></div>
+    </section>
+
+    <!-- 04 / Take a Closer Look -->
+    <section id="closelook" class="sec sec-screen sec-closelook" aria-label="Take a closer look">
+      <div id="closelook-stage" class="stage">
+        <svg id="closelook-lines" class="cl-lines" aria-hidden="true" preserveAspectRatio="none"></svg>
+      </div>
+    </section>
+
+    <!-- 05 / Specimen Details -->
+    <section id="specimens" class="sec sec-specimens" aria-label="Specimen details">
+      <div id="spec-track" class="spec-track" tabindex="0" aria-roledescription="carousel"></div>
+    </section>
+
+    <!-- 06 / Exhibition Map -->
+    <section id="map" class="sec sec-screen sec-map" aria-labelledby="map-heading">
+      <div class="map-body">
+      <div class="stage" id="map-stage">
+        <div id="map-frame" class="map-frame">
+          <div class="map-text">
+            <h2 id="map-heading" class="map-heading"><img class="logo logo-map" src="Exhibition%20Map%20Logo.svg" alt="Exhibition Map"></h2>
+            <div class="map-intro t-sans">
+              <p>Explore the exhibition at your own pace. Take a closer<br class="d"> look at each photograph and discover the unexpected<br class="d"> details hidden within natural forms.</p>
+              <p>Use this map to locate the numbered specimens.<br class="d"> Reassemble the fragmented images to uncover their<br class="d"> identities and the science behind their appearances.</p>
+            </div>
+            <ol id="map-list" class="map-list t-serif"></ol>
+            <ul class="map-legend t-serif" aria-label="Legend">
+              <li><i class="sw sw-window"></i>Windows</li>
+              <li><i class="sw sw-table"></i>Tables</li>
+              <li><i class="sw sw-cabinet"></i>Cabinet</li>
+              <li><i class="sw sw-desk"></i>Desk</li>
+            </ul>
+          </div>
+          <div id="map-plan" class="map-plan" role="img" aria-label="Floor plan of the exhibition with the ten numbered specimens on two tables"></div>
+        </div>
+      </div>
+      </div>
+      <footer class="map-footer">
+        <p class="map-footer-info t-sans">March 18, 2027<br>RISD Nature Lab, Providence, RI</p>
+        <a class="map-footer-logo" href="#landing" aria-label="A Closer Look — back to the top"><img id="footer-logo" class="logo logo-mark" src="acloserlook%20Logo.svg" alt=""></a>
+      </footer>
+    </section>
+  </main>
+
+  <script src="layout.config.js?v=20261217-2"></script>
+  <script src="js/manifest.js?v=20261217-2"></script>
+  <script src="js/main.js?v=20261217-2"></script>
+</body>
+</html>
